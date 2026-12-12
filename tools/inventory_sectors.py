@@ -27,9 +27,13 @@ def main():
     ap.add_argument('--mod-dir', default=str(DEFAULT_MOD))
     ap.add_argument('--out', default=str(Path(__file__).resolve().parent.parent / 'data'))
     a = ap.parse_args()
-    packages, skipped = {}, []
+    ref = Path(__file__).resolve().parent / 'promods_reference.txt'
+    allow = {l.strip() for l in ref.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
+    packages, skipped, excluded = {}, [], []
     for p in sorted(Path(a.mod_dir).iterdir()):
         if p.suffix.lower() not in ('.scs', '.zip'): continue
+        if p.name not in allow:          # e.g. Iberia Rework: not part of the reference configuration
+            excluded.append(p.name); continue
         try:
             z = zipfile.ZipFile(p)
         except zipfile.BadZipFile:
@@ -43,7 +47,7 @@ def main():
             packages[p.name] = {'manifest': read_manifest(z), 'stems': stems, 'ships_mbd': mbd}
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     union = set().union(*[v['stems'] for v in packages.values()]) if packages else set()
-    summary = {'union_count': len(union), 'skipped_hashfs': skipped, 'packages': {}}
+    summary = {'union_count': len(union), 'skipped_hashfs': skipped, 'excluded_not_in_reference': excluded, 'packages': {}}
     for name, v in packages.items():
         s = v['stems']
         summary['packages'][name] = {

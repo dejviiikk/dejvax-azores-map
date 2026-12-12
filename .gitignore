@@ -5,3 +5,4 @@ extracted/
 *.audit-backup
 ETS2_AUDIT_REPORT.md
 __pycache__/
+backups/

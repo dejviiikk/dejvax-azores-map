@@ -4,20 +4,54 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 import check_compat as cc
 
 MAN = b'package_version: "0.0.1"\ndisplay_name: "x"\nauthor: "a"\ncategory[]: "map"\ncompatible_versions[]: "1.62.*"'
-def run(files, occ):
-    return {r: s for r, s, _ in cc.check(list(files), lambda n: files[n], occ)}
+HEAD = bytes.fromhex('8b03000061047500') + b'\0' * 24
+DESC = b'\x03' + b'\0' * 39
+
+def sector(x='-0043', y='+0011', **over):
+    files = {}
+    for e in cc.SEC_EXT:
+        files[f'map/europe/sec{x}{y}.{e}'] = DESC if e == 'desc' else HEAD
+    for e, v in over.items(): files[f'map/europe/sec{x}{y}.{e}'] = v
+    return files
+
+def run(files, occ=None, hfs=None):
+    return {r: s for r, s, _ in cc.check(list(files), lambda n: files[n], occ, hfs)}
 
 class T(unittest.TestCase):
     def test_collision_fails(self):
-        r = run({'manifest.sii': MAN, 'map/europe/sec-0001+0002.base': b''}, {(-1, 2)}); self.assertEqual(r['R2'], 'FAIL')
+        r = run({'manifest.sii': MAN, **sector('-0001', '+0002')}, {(-1, 2)}, set()); self.assertEqual(r['R2'], 'FAIL')
+    def test_hashfs_collision_fails(self):
+        r = run({'manifest.sii': MAN, **sector()}, set(), {(-43, 11)}); self.assertEqual(r['R2b'], 'FAIL')
     def test_free_sector_passes(self):
-        r = run({'manifest.sii': MAN, 'map/europe/sec-0043+0011.base': b''}, {(-1, 2)}); self.assertEqual(r['R2'], 'PASS'); self.assertEqual(r['R6'], 'PASS')
+        r = run({'manifest.sii': MAN, **sector()}, {(-1, 2)}, {(5, 5)})
+        for k in ('R2', 'R2b', 'R6', 'R7', 'R4'): self.assertEqual(r[k], 'PASS', k)
+    def test_missing_inventory_is_skip(self):
+        r = run({'manifest.sii': MAN, **sector()}, None, None); self.assertEqual(r['R2'], 'SKIP'); self.assertEqual(r['R2b'], 'SKIP')
     def test_mbd_fails(self):
         self.assertEqual(run({'manifest.sii': MAN, 'map/europe.mbd': b''}, set())['R3'], 'FAIL')
     def test_foreign_file_fails(self):
-        self.assertEqual(run({'manifest.sii': MAN, 'def/city/lisboa.sii': b''}, set())['R4/R5'], 'FAIL')
+        self.assertEqual(run({'manifest.sii': MAN, 'def/city/lisboa.sii': b''}, set())['R4'], 'FAIL')
     def test_empty_not_buildable(self):
         self.assertEqual(run({'manifest.sii': MAN}, set())['R6'], 'FAIL')
+    def test_empty_sector_files_fail(self):
+        self.assertEqual(run({'manifest.sii': MAN, **sector(base=b'')}, set(), set())['R6'], 'FAIL')
+    def test_incomplete_sector_fails(self):
+        f = {'manifest.sii': MAN, **sector()}; del f['map/europe/sec-0043+0011.snd']
+        self.assertEqual(run(f, set(), set())['R6'], 'FAIL')
+    def test_corrupt_header_fails(self):
+        r = run({'manifest.sii': MAN, **sector(data=b'\xff' * 40)}, set(), set()); self.assertEqual(r['R7'], 'FAIL')
+    def test_bad_desc_size_fails(self):
+        self.assertEqual(run({'manifest.sii': MAN, **sector(desc=b'\x03' * 10)}, set(), set())['R7'], 'FAIL')
+    def test_sii_own_prefix_passes(self):
+        sii = b'SiiNunit\n{\ncity : city.dejvax_azores_pdl\n{\n name: "x"\n}\n}\n'
+        self.assertEqual(run({'manifest.sii': MAN, 'def/city.dejvax_azores.sii': sii})['R5'], 'PASS')
+    def test_sii_foreign_unit_fails(self):
+        sii = b'SiiNunit\n{\ncity : city.lisboa\n{\n}\n}\n'
+        self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores.sii': sii})['R5'], 'FAIL')
+    def test_sii_unbalanced_fails(self):
+        self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores.sii': b'SiiNunit\n{\ncity : dejvax_azores_a\n{\n}\n'})['R5'], 'FAIL')
+    def test_missing_icon_fails(self):
+        self.assertEqual(run({'manifest.sii': MAN + b'\nicon: "mod_icon.jpg"'})['R1'], 'FAIL')
 
 if __name__ == '__main__':
     unittest.main()

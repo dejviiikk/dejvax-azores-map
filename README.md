@@ -2,19 +2,23 @@
 
 Mapový mod pro Euro Truck Simulator 2 přidávající souostroví Azory (první cíl: São Miguel), kompatibilní s ProMods (EU, Middle-East, Maghreb, The Great Steppe).
 
-**Stav: 0.0.1 DEV – ROZPRACOVÁNO.** Neexistuje zatím žádný mapový sektor ani instalovatelný `.scs`. Viz [PROJECT_STATUS.md](PROJECT_STATUS.md).
+**Stav: 0.0.1b DEV.** Jeden zkušební sektor (`sec-0043+0011`) ověřený v editoru; herní režim neověřen. Viz [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Co repozitář obsahuje
 - `tools/inventory_sectors.py` – read-only inventář sektorů nainstalovaných ProMods balíčků (jen výpis zip adresářů, nic se nekopíruje).
-- `tools/check_compat.py` – Compatibility Checker (kolize sektorů, `europe.mbd`, cizí soubory, manifest).
+- `tools/hashfs_inventory.py` – read-only inventář sektorů základní hry a DLC (HashFS, bez extrakce).
+- `tools/check_compat.py` – Compatibility Checker R1–R7 (manifest, kolize s ProMods i hrou/DLC, `europe.mbd`, cizí soubory, parsování SII, úplnost a struktura sektorů).
+- `tools/sector_tool.py` – SHA-256 součty, zálohy sektorů, evidence draftů.
+- `tools/compare_logs.py` – porovnání logů před/po.
 - `tools/build.py` – sestaví `dist/*.scs`; odmítne, dokud neexistuje skutečný sektor.
 - `tools/validate.py` – unit testy + checker.
 - `data/` – souřadnice obsazených sektorů (jen čísla, žádný obsah ProMods).
-- `docs/` – editor, kompatibilita, registr sektorů, build, testy, známé problémy.
+- `docs/` – MCP,  editor, kompatibilita, registr sektorů, build, testy, známé problémy.
 
 ## Rychlý start
 ```powershell
 python -I tools/inventory_sectors.py
+python -I tools/hashfs_inventory.py
 python -I tools/validate.py
 python -I tools/build.py
 ```

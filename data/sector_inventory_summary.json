@@ -11,6 +11,9 @@
     "promods-me-assets-v285.scs",
     "promods-tgs-assets-v171.scs"
   ],
+  "excluded_not_in_reference": [
+    "promods_eu_285_ib_rw_162_v141.scs"
+  ],
   "packages": {
     "cnx-pm-eu-v285-v105.scs": {
       "manifest": {
@@ -48,7 +51,7 @@
         42,
         24
       ],
-      "overlap_with_others": 76
+      "overlap_with_others": 3
     },
     "promods-ma-defmap-v105.scs": {
       "manifest": {
@@ -106,25 +109,6 @@
         4
       ],
       "overlap_with_others": 0
-    },
-    "promods_eu_285_ib_rw_162_v141.scs": {
-      "manifest": {
-        "display_name": "Iberia Promods Map RW v1.41",
-        "package_version": "1.41",
-        "author": "CCM02",
-        "compatible_versions": [
-          "1.62.*"
-        ]
-      },
-      "ships_europe_mbd": true,
-      "sector_count": 73,
-      "bbox": [
-        -22,
-        6,
-        -9,
-        16
-      ],
-      "overlap_with_others": 73
     }
   },
   "union_bbox": [

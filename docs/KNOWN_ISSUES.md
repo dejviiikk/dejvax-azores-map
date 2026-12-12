@@ -1,6 +1,7 @@
 # Known issues
 - Chybí SCS Map Editor / první sektor; 0.0.1 nelze dokončit bez ručního kroku v editoru.
-- Inventář nečte HashFS (base game, DLC, ProMods assets) – kolize s nimi neověřena.
+- Inventář base/DLC je sondováním CityHash v rozsahu −70…70; sektory mimo rozsah nejsou pokryty.
+- R7 je jen strukturální kontrola (hlavičky, velikosti), ne plná validace formátu; ověření stále dělá editor.
 - Poloha São Miguel je odhad; měřítko a osa y neověřeny.
 - Uživatelský profil `dejvax2` má 244 modů a historické pády/navigační cache (`ETS2_AUDIT_REPORT.md`); pro testy nepoužívat.
 - Není ověřeno, zda `europe.mbd` omezuje načítané sektory.

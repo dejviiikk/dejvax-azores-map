@@ -1,0 +1,25 @@
+{
+ "selfcheck_europe_mbd": true,
+ "probed_range": [
+  -70,
+  70,
+  -70,
+  70
+ ],
+ "archives_scanned": 116,
+ "skipped": [],
+ "sectors_per_archive": {
+  "base_map.scs": 282,
+  "dlc_balkan_e.scs": 70,
+  "dlc_balkan_w.scs": 42,
+  "dlc_balt.scs": 60,
+  "dlc_east.scs": 60,
+  "dlc_fr.scs": 76,
+  "dlc_greece.scs": 71,
+  "dlc_iberia.scs": 128,
+  "dlc_iceland.scs": 47,
+  "dlc_it.scs": 57,
+  "dlc_north.scs": 68,
+  "dlc_polar.scs": 187
+ }
+}
