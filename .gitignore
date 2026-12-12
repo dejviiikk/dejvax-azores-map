@@ -1,0 +1,7 @@
+dist/
+*.scs
+*.zip
+extracted/
+*.audit-backup
+ETS2_AUDIT_REPORT.md
+__pycache__/

@@ -1,0 +1,136 @@
+{
+  "union_count": 1469,
+  "skipped_hashfs": [
+    "promods-eu-assets-v285.scs",
+    "promods-eu-media-v285.scs",
+    "promods-eu-model1-v285.scs",
+    "promods-eu-model2-v285.scs",
+    "promods-eu-model3-v285.scs",
+    "promods-ma-assets-v105.scs",
+    "promods-ma-models-v105.scs",
+    "promods-me-assets-v285.scs",
+    "promods-tgs-assets-v171.scs"
+  ],
+  "packages": {
+    "cnx-pm-eu-v285-v105.scs": {
+      "manifest": {
+        "display_name": "ProMods Maghreb (Europe Connector)",
+        "package_version": "1.0.5",
+        "author": "ProMods Team",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": false,
+      "sector_count": 4,
+      "bbox": [
+        -21,
+        17,
+        -20,
+        18
+      ],
+      "overlap_with_others": 4
+    },
+    "promods-eu-map-v285.scs": {
+      "manifest": {
+        "display_name": "ProMods Map Package",
+        "package_version": "2.85",
+        "author": "ProMods Team",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": true,
+      "sector_count": 1257,
+      "bbox": [
+        -37,
+        -42,
+        42,
+        24
+      ],
+      "overlap_with_others": 76
+    },
+    "promods-ma-defmap-v105.scs": {
+      "manifest": {
+        "display_name": "ProMods Maghreb (Def & Map Package)",
+        "package_version": "1.0.5",
+        "author": "ProMods Team",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": false,
+      "sector_count": 17,
+      "bbox": [
+        -23,
+        17,
+        -1,
+        20
+      ],
+      "overlap_with_others": 4
+    },
+    "promods-me-defmap-v285.scs": {
+      "manifest": {
+        "display_name": "ProMods Middle-East Add-on (Def & Map Package)",
+        "package_version": "2.85",
+        "author": "ProMods Team",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": false,
+      "sector_count": 75,
+      "bbox": [
+        24,
+        14,
+        38,
+        26
+      ],
+      "overlap_with_others": 0
+    },
+    "promods-tgs-defmap-v171.scs": {
+      "manifest": {
+        "display_name": "ProMods The Great Steppe (Def & Map Package)",
+        "package_version": "1.7.1",
+        "author": "ProMods Team",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": false,
+      "sector_count": 123,
+      "bbox": [
+        31,
+        -18,
+        51,
+        4
+      ],
+      "overlap_with_others": 0
+    },
+    "promods_eu_285_ib_rw_162_v141.scs": {
+      "manifest": {
+        "display_name": "Iberia Promods Map RW v1.41",
+        "package_version": "1.41",
+        "author": "CCM02",
+        "compatible_versions": [
+          "1.62.*"
+        ]
+      },
+      "ships_europe_mbd": true,
+      "sector_count": 73,
+      "bbox": [
+        -22,
+        6,
+        -9,
+        16
+      ],
+      "overlap_with_others": 73
+    }
+  },
+  "union_bbox": [
+    -37,
+    -42,
+    51,
+    26
+  ]
+}
