@@ -32,3 +32,21 @@ Sektor `sec-0043+0011.{base,data,aux,desc,snd}` vygenerován nástrojem `place_m
 | Vizuální ověření | NEPROVEDENO (viewport při snímku okna černý) |
 | Načtení v herním ETS2 (ne editor) a jízda | NEPROVEDENO |
 | Terén | NEVYTVOŘEN (nástroj umí jen modely a silnice) |
+
+## 0.0.1 Foundation – finální ověření (2026-12-12)
+Balíček `dejvax-azores-map-0.0.1.scs`, SHA-256 `1098900487e7d2908f2d333a0a60eb0286c16c704ed3cc521ac6c794c9934f37` (stejný obsah byl načten v editoru jako `0.0.1b-dev`).
+
+| Test | Výsledek |
+|---|---|
+| `python -I tools/validate.py` | PASS – 25 unit testů, checker R1–R7 (+R2b), součty sektoru, build, determinismus (dvojí build = stejný SHA-256), checker na `.scs` |
+| Editor `-edit europe`, 16 ProMods + náš balíček (`verify_promods.py`) | PASS – Europe 8/8, Middle-East 2/2, Maghreb 4/4, The Great Steppe 2/2; náš balíček namountován; „Map loaded“; 0 chyb odkazujících na náš balíček/sektor |
+| Validace editoru | 12 položek s chybou, všechny v cizích sektorech (ProMods); žádná v `sec-0043+0011` |
+| Log před/po (`compare_logs.py`) | bez nových chyb u našich položek; opraven terén (`profile0` → `terrain_mat.2`) |
+| `inconsistent linkage` 0x47E4C11095800001 | předexistující ProMods (je i v logu před našimi změnami) |
+| Recompute map (`edit_build`) | NEPROVEDENO |
+| Kolize, výška vozovky v jízdě | NEPROVEDENO (vozovka y = 0 dle dat draftu) |
+| Herní režim, jízda kamionem | NEPROVEDENO |
+| Viewport editoru | NEVYŘEŠENO (šedá/černá plocha, kresba mapy nepotvrzena) |
+| Kalibrace polohy São Miguel | NEPROVEDENO (jen odhad) |
+
+Data: `data/promods_verification.json`.

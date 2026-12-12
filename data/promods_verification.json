@@ -1,0 +1,35 @@
+{
+ "maps": {
+  "ProMods Europe": {
+   "expected": 8,
+   "mounted": 8,
+   "missing": [],
+   "pass": true
+  },
+  "ProMods Middle-East": {
+   "expected": 2,
+   "mounted": 2,
+   "missing": [],
+   "pass": true
+  },
+  "ProMods Maghreb": {
+   "expected": 4,
+   "mounted": 4,
+   "missing": [],
+   "pass": true
+  },
+  "ProMods The Great Steppe": {
+   "expected": 2,
+   "mounted": 2,
+   "missing": [],
+   "pass": true
+  }
+ },
+ "own_package_mounted": [
+  "dejvax-azores-map-0.0.1-dev"
+ ],
+ "map_loaded": true,
+ "own_errors": [],
+ "other_error_count": 218,
+ "pass": true
+}

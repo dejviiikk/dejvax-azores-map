@@ -1,4 +1,4 @@
-# Project status – 0.0.1b DEV (2026-12-12)
+# Project status – 0.0.1 Foundation (pre-release, 2026-12-12)
 
 0.0.1b: MCP integrace a validace hotovy (viz CHANGELOG, `docs/MCP.md`); herní načtení a kalibrace polohy nadále neověřeny.
 

@@ -2,7 +2,7 @@
 
 Mapový mod pro Euro Truck Simulator 2 přidávající souostroví Azory (první cíl: São Miguel), kompatibilní s ProMods (EU, Middle-East, Maghreb, The Great Steppe).
 
-**Stav: 0.0.1b DEV.** Jeden zkušební sektor (`sec-0043+0011`) ověřený v editoru; herní režim neověřen. Viz [PROJECT_STATUS.md](PROJECT_STATUS.md).
+**Stav: 0.0.1 Foundation (pre-release, technický prototyp, ne veřejná mapa).** Jeden zkušební sektor ověřený v editoru s ProMods; herní režim a jízda neověřeny. Instalace: [docs/INSTALL.md](docs/INSTALL.md). Viz [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Co repozitář obsahuje
 - `tools/inventory_sectors.py` – read-only inventář sektorů nainstalovaných ProMods balíčků (jen výpis zip adresářů, nic se nekopíruje).

@@ -1,5 +1,11 @@
 # Changelog
-## 0.0.1c-dev (rozpracováno, nevydáno)
+## 0.0.1 – Foundation Release (pre-release, technický prototyp)
+- Sloučeno 0.0.1a–c: toolchain (checker R1–R7, HashFS inventář, build, součty, zálohy, porovnání logů), `tools/verify_promods.py` (ověření čtyř ProMods map z logu), `tools/validate.py` (testy + checker + součty + deterministický build), `docs/INSTALL.md`.
+- Jediný sektor `sec-0043+0011`: T-křižovatka, okruh, terén, 4 domy, 9 stromů. SHA-256 balíčku `1098900487e7d2908f2d333a0a60eb0286c16c704ed3cc521ac6c794c9934f37`.
+- Výsledky testů: `docs/TEST_REPORT.md`. NEOVĚŘENO (viz `docs/KNOWN_ISSUES.md`): Recompute map, kolize, herní načtení a jízda kamionem, vykreslení viewportu, kalibrace polohy.
+- Toto NENÍ veřejná obsahová mapa.
+
+## 0.0.1c-dev (součást 0.0.1)
 - Sektor `sec-0043+0011` rozšířen přes ETS2 MCP (draft `351f3bda`): T-křižovatka (prefab `at_2o002`), uzavřený okruh (node 2 → smyčka → node 0 přes křižovatku), slepá odbočka na uzlu 1, terénní pás, 4 domy (`aca_4j004/4j005/4j001`), 9 stromů (`122`, `261`, `262`). Silnice y = 0 (rovina).
 - Terén opraven na `terrain_mat.2` (původní `profile0` editor odmítl), draft `42a62ccd`. Editor s ProMods načetl mapu; validace editoru: 12 chyb, všechny v cizích sektorech (ProMods), žádná v `sec-0043+0011`. Checker R1–R7 a build PASS.
 - NEOVĚŘENO: Recompute map, kolize, jízda kamionem, černý viewport (okno editoru zůstalo prázdné/šedé).
