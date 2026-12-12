@@ -4,3 +4,6 @@
 - Poloha São Miguel je odhad; měřítko a osa y neověřeny.
 - Uživatelský profil `dejvax2` má 244 modů a historické pády/navigační cache (`ETS2_AUDIT_REPORT.md`); pro testy nepoužívat.
 - Není ověřeno, zda `europe.mbd` omezuje načítané sektory.
+- Černý viewport v screenshotu editoru: vykreslení mapy nepotvrzeno.
+- Steam Cloud vytvořil `steam_profiles` v izolovaném domovu.
+- Chyby obsahu ProMods v logu (215) jsou předexistující.

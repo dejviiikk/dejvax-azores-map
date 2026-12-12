@@ -1,0 +1,21 @@
+# Reference configuration: official ProMods only (versions as installed 2026-12-12). One file per line.
+# ProMods Europe 2.85
+promods-eu-def-v285.scs
+promods-eu-map-v285.scs
+promods-eu-assets-v285.scs
+promods-eu-media-v285.scs
+promods-eu-model1-v285.scs
+promods-eu-model2-v285.scs
+promods-eu-model3-v285.scs
+promods-eu-dlcsupport-v285.zip
+# ProMods Middle-East 2.85
+promods-me-defmap-v285.scs
+promods-me-assets-v285.scs
+# ProMods Maghreb 1.05 + official Europe connector
+promods-ma-defmap-v105.scs
+promods-ma-assets-v105.scs
+promods-ma-models-v105.scs
+cnx-pm-eu-v285-v105.scs
+# ProMods The Great Steppe 1.71
+promods-tgs-defmap-v171.scs
+promods-tgs-assets-v171.scs

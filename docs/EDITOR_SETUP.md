@@ -1,11 +1,13 @@
-# Editor setup
-Stav na tomto stroji: žádný samostatný SCS Map Editor ani `editor*.exe` nenalezen; hra je `1.62.3.3s` v `D:\SteamLibrary\steamapps\common\Euro Truck Simulator 2`. Editor jsem nespouštěl.
+# Editor setup (opraveno v 0.0.1a)
+Map Editor je součást `eurotrucks2.exe` (ne samostatný program). Spouští se `-edit europe` (alternativně konzolí `edit`).
 
-## Co zbývá udělat ručně (podle dokumentace SCS modding komunity, na tomto stroji neověřeno)
-1. **Nepoužívej profil `dejvax2` ani stávající `config.cfg`** (244 aktivních modů, auditní zálohy z 2026-12-12). Vytvoř samostatný čistý profil.
-2. V čistém profilu aktivuj jen ProMods EU 2.85, Middle-East 2.85, Maghreb 1.05, The Great Steppe 1.71 (a jejich assets/models balíčky). Třetí strany (např. Iberia RW) nepřidávej.
-3. Zapni vývojářský režim (`g_developer 1`, `g_console 1` v `config.cfg`) – u čistého profilu zálohuj soubor před úpravou.
-4. V hlavním menu otevři konzoli a spusť `edit` (vestavěný map editor). Načti mapu `europe` s ProMods mody.
-5. Vytvoř jeden nový sektor v odhadované oblasti z `docs/SECTOR_REGISTRY.md` (jen 1 sektor: silnice, terén, 1 objekt). Nesahej do existujících sektorů.
-6. Ulož mimo ProMods; do `src/mod/map/europe/` zkopíruj jen nové soubory `sec±XXXX±YYYY.*` a **ne** `europe.mbd`. Přesný postup uložení (včetně toho, zda editor zapíše i `.mbd`) ověř v editoru.
-7. Spusť `python -I tools/validate.py` a `python -I tools/build.py`.
+## Izolované prostředí (ověřeno 2026-12-12)
+- `-homedir C:\dev\dev\dejvax-azores-env\home` ⇒ skutečný herní adresář je **`...\home\Euro Truck Simulator 2\`** (ne přímo `home`). Tam vzniká `config.cfg`, `game.log.txt`, `editor.log.txt`, `mod\`, `profiles\`, `steam_profiles\`.
+- `tools/setup_env.ps1` vytvoří `home\Euro Truck Simulator 2\mod` z **hardlinků** na 16 oficiálních ProMods souborů (`tools/promods_reference.txt`). Originální složka modů se jen čte; Iberia Rework a ostatní neoficiální mapy jsou vyloučeny.
+- `tools/launch_editor.ps1 -Edit` spustí hru s `-homedir -noworkshop -unlimitedlog -nointro -edit europe`.
+- Editor si sám aktivuje všech 16 modů ze složky `mod` (profil není pro editor potřeba).
+- Originální `config.cfg` a `game.log.txt` v Dokumentech mají čas poslední změny 18:50, tedy před našimi běhy (nezměněno).
+- Upozornění: v izolovaném domovu se objevil `steam_profiles\64656A766178` (Steam Cloud). V izolovaném profilu nic neukládej/neměň.
+
+## Zbývá ručně
+V okně Map Editoru vytvořit jeden sektor (silnice, terén, objekt) ve volné oblasti, uložit, a nové `sec*` soubory zkopírovat do `src/mod/map/europe/` (bez `europe.mbd`). Poté `tools/validate.py`, `tools/build.py`.
