@@ -1,4 +1,8 @@
 # Known issues
+- 0.0.1c: prefab uzly 1 a 2 přijímají jen silnice začínající v uzlu, uzel 0 jen končící; okruh proto vede uzel 2 → smyčka → uzel 0, uzel 1 má slepou odbočku.
+- 0.0.1c: terén používá `terrain_mat.2`; délka jedné položky max. ~400 m (delší editor označí jako neplatnou).
+- Editor hlásí `inconsistent linkage` u ProMods silnice 0x47E4C11095800001 (už před 0.0.1c) a 12 validačních chyb v cizích sektorech.
+- 0.0.1c: Recompute map, kolize a reálná jízda nebyly provedeny; černý viewport nevyřešen.
 - Chybí SCS Map Editor / první sektor; 0.0.1 nelze dokončit bez ručního kroku v editoru.
 - Inventář base/DLC je sondováním CityHash v rozsahu −70…70; sektory mimo rozsah nejsou pokryty.
 - R7 je jen strukturální kontrola (hlavičky, velikosti), ne plná validace formátu; ověření stále dělá editor.

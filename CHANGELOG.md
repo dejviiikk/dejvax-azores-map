@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.1c-dev (rozpracováno, nevydáno)
+- Sektor `sec-0043+0011` rozšířen přes ETS2 MCP (draft `351f3bda`): T-křižovatka (prefab `at_2o002`), uzavřený okruh (node 2 → smyčka → node 0 přes křižovatku), slepá odbočka na uzlu 1, terénní pás, 4 domy (`aca_4j004/4j005/4j001`), 9 stromů (`122`, `261`, `262`). Silnice y = 0 (rovina).
+- Terén opraven na `terrain_mat.2` (původní `profile0` editor odmítl), draft `42a62ccd`. Editor s ProMods načetl mapu; validace editoru: 12 chyb, všechny v cizích sektorech (ProMods), žádná v `sec-0043+0011`. Checker R1–R7 a build PASS.
+- NEOVĚŘENO: Recompute map, kolize, jízda kamionem, černý viewport (okno editoru zůstalo prázdné/šedé).
 ## 0.0.1b-dev (nevydáno)
 - Checker: R2b (kolize se základní hrou/DLC), R5 parsuje SII jednotky, R6 vyžaduje úplnou neprázdnou sadu aux/base/data/desc/snd, R7 kontroluje hlavičky a velikost `.desc`, R1 ověřuje ikonu. SKIP nyní blokuje build.
 - `tools/hashfs_inventory.py`: HashFS inventář (base_map + 11 DLC, 1148 sektorů; samokontrola `map/europe.mbd`). Iberia Rework vyřazena z inventáře (jen soubory z `promods_reference.txt`).
