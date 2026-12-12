@@ -13,6 +13,8 @@ Podmínka dokončení (vlastní sektor načtený v ETS2 spolu se 4 ProMods mapam
 | Inventář sektorů | částečný: zip balíčky ano, HashFS (base/DLC) ne |
 | Geografická poloha São Miguel | jen odhad z dat, neověřeno |
 | Compatibility Checker | hotovo, 5 unit testů prošlo |
-| První testovací sektor | NEVYTVOŘEN (vyžaduje editor) |
-| `.scs` balíček | nelze (není sektor) |
-| Načtení ve hře | NEOVĚŘENO |
+| První testovací sektor | `sec-0043+0011` (silnice + 2 modely, bez terénu), načítá se v editoru s ProMods (log + pozitivní kontrola) |
+| `.scs` balíček | `dist/dejvax-azores-map-0.0.1-dev.scs` (build + checker PASS) |
+| Načtení ve hře | editor ANO; herní režim/jízda NEOVĚŘENO |
+
+**Stále neplatí podmínka dokončení v plném znění:** sektor je ověřen v editoru, ne v herním ETS2; chybí terén. Release/tag nevznikly.

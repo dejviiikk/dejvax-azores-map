@@ -16,3 +16,19 @@ Příkaz: `eurotrucks2.exe -homedir C:\dev\dev\dejvax-azores-env\home -noworksho
 | Načtení naší mapy v ETS2 | NEPROVEDENO |
 
 Analýza: `python -I tools/analyze_log.py <editor.log.txt>` → `data/log_analysis.json`, `data/hashfs_entries.csv` (počty záznamů 116 HashFS archivů z validace hry).
+
+## 0.0.1a – první vlastní sektor (2026-12-12, přes ETS2 MCP + izolovaný editor)
+Sektor `sec-0043+0011.{base,data,aux,desc,snd}` vygenerován nástrojem `place_map_items` (silnice `look0` ze 2 segmentů, model `shr_0j001` betonová zábrana, model `4j002` sklad). Poloha světová x −170000, z 46000 (sektor −43/+11; volný podle inventáře).
+
+| Test | Výsledek (zdroj: `editor.log.txt` izolovaného prostředí) |
+|---|---|
+| Samostatná mapa s draftem v editoru | PASS – „Map loaded" za <1 s, bez chyby sektoru |
+| Zjištění platných modelů | `blkw_2t004`, `2t00w`, `5428`, `2g008`, `tx_1e00a`, `mt_1d00v`, `ne_15002` → „Unknown variant name 'default'" (vyřazeny); `shr_0j001`, `4j002` a silnice `look0` bez chyby |
+| Manifest | Opraveno: `mod_package : .package_name` (předtím „unit name ... wrong format" → balíček se nepřipojil). Odstraněn odkaz na neexistující ikonu |
+| `.scs` připojen spolu s 16 ProMods | PASS – „Mod "Dejvax Azores Map (DEV)" has been mounted", „Active 18 mods" (16 ProMods + náš + user_map) |
+| `-edit europe` s naším sektorem | PASS – „Map loaded", „Sectors' trees finished"; žádná chyba u UID našich položek |
+| Pozitivní kontrola | Dočasný balíček se záměrně chybnou variantou modelu → log „Unknown variant name 'zzcontrol' ... (uid:0x42F81502BC44B29A)" ⇒ sektor z balíčku se v europe opravdu načítá. Poté vrácen skutečný balíček |
+| Checker | R1 PASS, R2 PASS (žádná kolize s 1469), R3 PASS, R4/R5 PASS, R6 PASS |
+| Vizuální ověření | NEPROVEDENO (viewport při snímku okna černý) |
+| Načtení v herním ETS2 (ne editor) a jízda | NEPROVEDENO |
+| Terén | NEVYTVOŘEN (nástroj umí jen modely a silnice) |

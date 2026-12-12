@@ -7,3 +7,5 @@
 - Černý viewport v screenshotu editoru: vykreslení mapy nepotvrzeno.
 - Steam Cloud vytvořil `steam_profiles` v izolovaném domovu.
 - Chyby obsahu ProMods v logu (215) jsou předexistující.
+- ETS2 MCP (`mcp__ets2__*`) pracuje s původním domovem v Dokumentech (`launch_editor`, `stage_map_in_editor`); pro izolaci jsem draft kopíroval ručně do `-homedir` prostředí.
+- Sektor je izolovaný od ProMods silnic (není napojen); terén chybí; platné modely jen `shr_0j001`, `4j002`.
