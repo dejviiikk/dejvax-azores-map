@@ -55,3 +55,9 @@ Souřadnice jsou z paměti (přesnost ~100 m) a mají se ověřit na mapě. Dopo
 2. Skok na místo: `Ctrl+F` (Find) a zkusit zadat název místa; pokud Find města nenajde, přiblížit Top Camera (`C`) kolečkem k místu a najet kurzorem. Souřadnice se čtou ze stavového řádku vlevo dole `[x, y, z] sec±XXXX±YYYY`: `x` je první číslo, `z` třetí (prostřední je výška). Hodnoty ve stavovém řádku jsou v rámci sektoru? — ověřit: v našem sektoru `sec-0043+0011` musí x vycházet kolem −170000; pokud ukazuje jen offset v sektoru, přičíst `sx*4000`, `sz*4000`.
 3. Měřit konkrétní fyzický objekt: maják Cabo da Roca, Praça do Comércio, přístav Sines, Ribeira v Portu, ranvej letiště Faro, přístav Vigo. Ne štítek města.
 4. Zapsat `x, z` na 1 m přesně (dvakrát, ověřit), poslat ke kalibraci.
+
+## Mapování `roadTypes` (2026-12-13)
+Hodnota `roadTypes` jsou tokeny `road_look` z `def/world/road_look.sii` (rozbalený `def.scs`; 32 looků). Použito a ověřeno v `preview_geo_import` (259 cest, `unmappedCategories: []`): `motorway → look1` (dálnice, 2 pruhy + 2 m offset), `arterial → look0` (silnice 1 pruh dvousměrná, v testu 0.0.1a bez chyby), `local → look7` (bez středové čáry), `service → look10` (malá bez pruhů). Alternativy: `look11`/`look26` (užší dálnice), `look8`/`look20` (městská 2 pruhy), `look25` (úzká bez provozu). `look1/7/10` ve hře zatím neprověřeny. Šířka je v metrech pevná a neškáluje se 1:19.
+
+## Stav kalibrace
+`data/geo_projection.json`: kotva Cabo da Roca (38,7804; −9,4986) → (−94000; 44000), `verified: false`, žádná reziduální data. `calibrate_geo_projection` se spustí, až dodáte x, z referenčních bodů (viz výše): `anchors[]` = body, `scale` 0.0526316, `rotationDegrees` 0, `verticalScale` 0.0526316; při reziduu < ~500 jednotek zapsat do `anchor` nejbližší bod a `verified: true`.
