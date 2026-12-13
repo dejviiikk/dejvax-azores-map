@@ -23,3 +23,8 @@
 ## 0.0.1-dev
 - Přidán inventář sektorů ze zip listingů ProMods balíčků, Compatibility Checker, build/validate skripty, unit testy a dokumentace.
 - Nepřidán žádný mapový sektor; build `.scs` je záměrně odmítnut.
+
+## 0.0.2-dev (2026-12-13, pokračování)
+- Ověřeno ve hře: sektor `sec-0043+0011` se vykreslí s ProMods po nahrazení souborů přepočítanými v editoru (Recompute + Save bez ProMods). Přidán volitelný `.layer`, kontrola R7 hlídá obálku `.desc` a hlavičku `.layer`.
+- Rozhodnutí o měřítku: 1:19 mimo města, 1:10 ve městech.
+- MCP issues: dejviiikk/ets2-map-editor-mcp#1 (`.desc`), #2 (`launch_editor` kód 53).

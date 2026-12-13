@@ -100,7 +100,8 @@ def sector_problems(stem, files, read):
         if len(data[e]) < 28: struct.append(f'{stem}.{e} too short ({len(data[e])} B)')
     bp = desc_bounds_problem(stem, data['desc'])
     if bp: struct.append(bp)
-    heads = {e: data[e][:8] for e in ('aux', 'base', 'data', 'snd') if len(data[e]) >= 8}
+    if 'layer' in files: data['layer'] = read(files['layer'])  # optional; written by the editor after Recompute
+    heads = {e: data[e][:8] for e in ('aux', 'base', 'data', 'snd', 'layer') if e in data and len(data[e]) >= 8}
     if len(set(heads.values())) > 1: struct.append(f'{stem}: inconsistent file headers {sorted(h.hex() for h in set(heads.values()))}')
     return comp, struct
 

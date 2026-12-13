@@ -64,6 +64,9 @@ class T(unittest.TestCase):
         r = run({'manifest.sii': MAN, **sector(desc=desc_for(0, 0))}, set(), set()); self.assertEqual(r['R7'], 'FAIL')
     def test_desc_bounds_with_padding_pass(self):
         r = run({'manifest.sii': MAN, **sector(desc=desc_for(-43, 11, 5000))}, set(), set()); self.assertEqual(r['R7'], 'PASS')
+    def test_optional_layer_ok_and_bad_header_fails(self):
+        ok = run({'manifest.sii': MAN, **sector(layer=HEAD + b'\xff' * 8)}, set(), set()); self.assertEqual(ok['R7'], 'PASS')
+        bad = run({'manifest.sii': MAN, **sector(layer=b'\x01' * 32)}, set(), set()); self.assertEqual(bad['R7'], 'FAIL')
     def test_missing_icon_fails(self):
         self.assertEqual(run({'manifest.sii': MAN + b'\nicon: "mod_icon.jpg"'})['R1'], 'FAIL')
 
