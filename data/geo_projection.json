@@ -13,12 +13,150 @@
  "ratio_outside_cities": 19,
  "ratio_in_cities": 10,
  "ratio_note": "user, 2026-12-13: 1:19 outside cities, 1:10 in cities (as SCS does)",
+ "ratio_approved_by": "user, 2026-12-13",
  "ratios_compared": [
   10,
   15,
   19
  ],
  "axes": "x east, z south (z=-north)",
+ "regions": [
+  {
+   "name": "Santa Maria",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    36.93,
+    37.02,
+    -25.18,
+    -25.02
+   ]
+  },
+  {
+   "name": "Sao Miguel",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    37.7,
+    37.92,
+    -25.86,
+    -25.13
+   ]
+  },
+  {
+   "name": "Terceira",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    38.63,
+    38.81,
+    -27.38,
+    -27.03
+   ]
+  },
+  {
+   "name": "Graciosa",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    39.0,
+    39.11,
+    -28.08,
+    -27.93
+   ]
+  },
+  {
+   "name": "Sao Jorge",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    38.52,
+    38.77,
+    -28.4,
+    -27.72
+   ]
+  },
+  {
+   "name": "Pico",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    38.37,
+    38.58,
+    -28.55,
+    -28.0
+   ]
+  },
+  {
+   "name": "Faial",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    38.5,
+    38.62,
+    -28.8,
+    -28.58
+   ]
+  },
+  {
+   "name": "Flores",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    39.4,
+    39.53,
+    -31.3,
+    -31.12
+   ]
+  },
+  {
+   "name": "Corvo",
+   "kind": "rural",
+   "ratio": 19,
+   "bbox_latlon": [
+    39.66,
+    39.72,
+    -31.12,
+    -31.08
+   ]
+  },
+  {
+   "name": "Ponta Delgada",
+   "kind": "city",
+   "ratio": 10,
+   "bbox_latlon": [
+    37.72,
+    37.77,
+    -25.72,
+    -25.62
+   ],
+   "transition_m": 600
+  },
+  {
+   "name": "Angra do Heroismo",
+   "kind": "city",
+   "ratio": 10,
+   "bbox_latlon": [
+    38.64,
+    38.67,
+    -27.25,
+    -27.19
+   ],
+   "transition_m": 600
+  },
+  {
+   "name": "Horta",
+   "kind": "city",
+   "ratio": 10,
+   "bbox_latlon": [
+    38.51,
+    38.55,
+    -28.65,
+    -28.6
+   ],
+   "transition_m": 600
+  }
+ ],
  "islands_latlon_approx": {
   "Santa Maria": [
    36.93,
@@ -703,6 +841,5 @@
     "sector_count": 1
    }
   }
- },
- "ratio_approved_by": "user, 2026-12-13"
+ }
 }

@@ -20,3 +20,8 @@
 
 ## Dávka před příštím Recompute (jedna)
 1. Nová geometrie silnice okruhu (OSM+DEM nebo ruční) a terén; 2. všechny další sektory Azor v jedné dávce; 3. kotva/regiony 1:10 a 1:19 ve `geo_projection.json`; 4. `def/map_data.sii`; 5. až potom editor bez ProMods → Recompute (~3,9 h) → Save → kopie `base/aux/data/desc/layer`.
+
+## Doplněno (2026-12-13, kolo 3)
+- `tools/geo_projection.py`: `REGIONS` (rurální rámce ostrovů 1:19 + města Ponta Delgada, Angra, Horta 1:10 s `transition_m` 600), `ratio_at(lat, lon)` (interpolace 1/ratio v pásmu), `region_problems()` (město v rámci, překryv měst, poměr), `city_extent_sectors()` (města ~435–880 × 330–560 jednotek, tj. min. 1 sektor); `data/geo_projection.json` obsahuje `regions`. Testy `tests/test_geo_projection.py` (12), celkem 42 testů, validate PASS.
+- Kontrola `Void kdop volume detected`: 14 813 různých UID v logu, bytový průchod `sec-0043+0011.{base,data,aux}` jako 8B LE hodnoty → 0 shod. Podporuje závěr, že nepatří nám (omezení: formát uložení UID v souboru není potvrzen).
+- Postup OSM + DEM: `docs/GEO_INPUTS.md`.
