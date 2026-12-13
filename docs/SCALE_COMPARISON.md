@@ -1,4 +1,6 @@
 # Srovnání měřítek (SCHVÁLENO 1:19 uživatelem, 2026-12-13)
+
+**Rozhodnutí (uživatel, 2026-12-13):** mimo města 1:19, ve městech 1:10 (stejně jako SCS). Tabulka 1:19 platí pro krajinu, města se budou stavět ve větším měřítku a vyžadují vlastní plán rozložení.
 Kotva je odhad (`verified:false`); sektor = 4000 jednotek, 1 jednotka = 1 m ve hře. Přibližné rozsahy ostrovů.
 
 

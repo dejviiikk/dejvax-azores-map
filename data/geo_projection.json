@@ -10,6 +10,9 @@
   "verified": false
  },
  "ratio_selected": 19,
+ "ratio_outside_cities": 19,
+ "ratio_in_cities": 10,
+ "ratio_note": "user, 2026-12-13: 1:19 outside cities, 1:10 in cities (as SCS does)",
  "ratios_compared": [
   10,
   15,
