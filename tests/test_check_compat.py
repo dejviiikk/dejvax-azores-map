@@ -5,7 +5,11 @@ import check_compat as cc
 
 MAN = b'package_version: "0.0.1"\ndisplay_name: "x"\nauthor: "a"\ncategory[]: "map"\ncompatible_versions[]: "1.62.*"'
 HEAD = bytes.fromhex('8b03000061047500') + b'\0' * 24
-DESC = b'\x03' + b'\0' * 39
+import struct
+def desc_for(x, y, pad=0):
+    u = 4000 * 256
+    return struct.pack('<I4i', 3, x * u - pad, y * u - pad, (x + 1) * u + pad, (y + 1) * u + pad) + b'\0' * 20
+DESC = desc_for(-43, 11)
 
 def sector(x='-0043', y='+0011', **over):
     files = {}
@@ -56,6 +60,10 @@ class T(unittest.TestCase):
     def test_sii_duplicate_across_files_fails(self):
         f = b'SiiNunit\n{\ncity : city.dejvax_azores_a\n{\n}\n}\n'
         self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores_1.sii': f, 'def/dejvax_azores_2.sii': f})['R5'], 'FAIL')
+    def test_desc_bounds_at_origin_fail(self):
+        r = run({'manifest.sii': MAN, **sector(desc=desc_for(0, 0))}, set(), set()); self.assertEqual(r['R7'], 'FAIL')
+    def test_desc_bounds_with_padding_pass(self):
+        r = run({'manifest.sii': MAN, **sector(desc=desc_for(-43, 11, 5000))}, set(), set()); self.assertEqual(r['R7'], 'PASS')
     def test_missing_icon_fails(self):
         self.assertEqual(run({'manifest.sii': MAN + b'\nicon: "mod_icon.jpg"'})['R1'], 'FAIL')
 

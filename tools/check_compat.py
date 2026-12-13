@@ -12,7 +12,7 @@ Each rule reports PASS/FAIL/SKIP honestly. Build is blocked by FAIL *and* SKIP.
   R7  sector files structurally sane (shared header, desc size, no truncation)
 Usage: python -I tools/check_compat.py [--src src/mod | --scs dist/x.scs]
 """
-import argparse, csv, re, sys, zipfile
+import argparse, csv, re, struct, sys, zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -78,6 +78,15 @@ def duplicate_units(sii, read):
             else: seen[key] = n
     return probs
 
+def desc_bounds_problem(stem, desc):
+    """desc ints 1-4 = world bbox (x0,z0,x1,z1) * 256; it must contain the sector's own 4000 m square."""
+    m = re.match(r'sec([+-]\d{4})([+-]\d{4})$', stem)
+    if not m or len(desc) != DESC_SIZE: return None
+    sx, sz = int(m.group(1)), int(m.group(2)); u = 4000 * 256
+    x0, z0, x1, z1 = struct.unpack_from('<4i', desc, 4)
+    if x0 <= sx * u and z0 <= sz * u and x1 >= (sx + 1) * u and z1 >= (sz + 1) * u: return None
+    return f'{stem}.desc bounds [{x0 / 256:.0f},{z0 / 256:.0f},{x1 / 256:.0f},{z1 / 256:.0f}] do not contain the sector area ({sx * 4000},{sz * 4000})'
+
 def sector_problems(stem, files, read):
     """files: ext -> path. Returns (completeness_problems, structure_problems)."""
     comp, struct = [], []
@@ -89,6 +98,8 @@ def sector_problems(stem, files, read):
     if len(data['desc']) != DESC_SIZE: struct.append(f'{stem}.desc is {len(data["desc"])} B, expected {DESC_SIZE}')
     for e in ('aux', 'base', 'data', 'snd'):
         if len(data[e]) < 28: struct.append(f'{stem}.{e} too short ({len(data[e])} B)')
+    bp = desc_bounds_problem(stem, data['desc'])
+    if bp: struct.append(bp)
     heads = {e: data[e][:8] for e in ('aux', 'base', 'data', 'snd') if len(data[e]) >= 8}
     if len(set(heads.values())) > 1: struct.append(f'{stem}: inconsistent file headers {sorted(h.hex() for h in set(heads.values()))}')
     return comp, struct
