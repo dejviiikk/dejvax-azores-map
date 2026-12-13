@@ -9,7 +9,7 @@
   "z": 44000.0,
   "verified": false
  },
- "ratio_selected": null,
+ "ratio_selected": 19,
  "ratios_compared": [
   10,
   15,
@@ -700,5 +700,6 @@
     "sector_count": 1
    }
   }
- }
+ },
+ "ratio_approved_by": "user, 2026-12-13"
 }

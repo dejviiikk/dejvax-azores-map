@@ -1,4 +1,4 @@
-# Srovnání měřítek (NESCHVÁLENO)
+# Srovnání měřítek (SCHVÁLENO 1:19 uživatelem, 2026-12-13)
 Kotva je odhad (`verified:false`); sektor = 4000 jednotek, 1 jednotka = 1 m ve hře. Přibližné rozsahy ostrovů.
 
 

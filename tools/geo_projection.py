@@ -42,7 +42,7 @@ def table():
 def main():
     t = table()
     cfg = {'projection': 'local equirectangular', 'sector_size': SECTOR, 'anchor': ANCHOR,
-           'ratio_selected': None, 'ratios_compared': list(RATIOS), 'axes': 'x east, z south (z=-north)',
+           'ratio_selected': 19, 'ratio_approved_by': 'user, 2026-12-13', 'ratios_compared': list(RATIOS), 'axes': 'x east, z south (z=-north)',
            'islands_latlon_approx': ISLANDS, 'islands_game': t}
     for k, isl in t.items():
         sm = isl['Sao Miguel']
