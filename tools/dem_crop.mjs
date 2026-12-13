@@ -11,7 +11,7 @@ if (!out || tiles.length === 0 || [south, north, west, east].some(Number.isNaN))
 const imgs = [];
 for (const t of tiles) {
   const b = readFileSync(t); const img = await (await fromArrayBuffer(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))).getImage();
-  const [ox, oy] = img.getOrigin(); const [dx, dy] = img.getFileDirectory().ModelPixelScale;
+  const [ox, oy] = img.getOrigin(); const [dx, dyRaw] = img.getResolution(); const dy = Math.abs(dyRaw);
   imgs.push({ img, ox, oy, dx, dy, cols: img.getWidth(), rows: img.getHeight() });
 }
 const dx = imgs[0].dx, dy = imgs[0].dy;

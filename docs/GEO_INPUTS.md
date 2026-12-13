@@ -43,3 +43,15 @@ Souřadnice jsou z paměti (přesnost ~100 m) a mají se ověřit na mapě. Dopo
 
 ## Kontrola měst (kód)
 `tools/geo_projection.py`: `city_game_box` (box města v jednotkách při 1:10 se středem z projekce 1:19), `city_growth` (růst na stranu: Ponta Delgada ≈208×132, Angra ≈123×79, Horta ≈103×105 jednotek; o tolik se musí odsunout okolní terén 1:19, pásmo 600 m je při 1:10 jen ~60 jednotek), `city_sectors` a `region_problems(occupied=…)` (překryv s obsazenými sektory ProMods a mezi městy). S výchozí kotvou je Ponta Delgada v sektorech (−43,12), (−42,12): bez kolize.
+
+## Výsledek stažení a testu `preview_geo_import` (2026-12-13)
+- OSM: `sao_miguel_roads.json` 8,5 MB, 9081 cest (HTTP 200). DEM: obě dlaždice staženy (3 862 065 B a 92 562 B), `sao_miguel_dem.asc` 2880×1080 = 3 110 400 buněk, 0 prázdných, výška 0–1094,1 m.
+- `preview_geo_import` celý ostrov odmítne (limit 500 silnic) → odvozený `sao_miguel_main_pd.json` (trunk+primary u Ponta Delgady, 296 cest). Kotva musí být do 250 km od dat, proto pro náhled kotva v Ponta Delgadě (−167803,2; 50081,79) odvozená z odhadu 1:19.
+- Chyba, kterou jsme našli: s `verticalScale` 1 bylo všech 243 cest „strmých“. S `verticalScale = 1/19` je to 32 ze 259 (jen krátké šumové úseky 12–20 %), `sampleSpacing` 40. Parametry: `data/geo_import_params.json`.
+- Zbývá namapovat `roadTypes` (kategorie `motorway` a `arterial` mají `asset: null`) na platné ID typů silnic ETS2, jinak `import_geo_roads` nemá co zapsat.
+
+## Měření referenčních bodů v editoru (postup pro uživatele)
+1. Zavřít hru (běžící hra blokuje editor) a spustit editor s ProMods: `powershell -File tools\launch_editor.ps1 -Edit` (prostředí `dejvax-azores-env`, mapa `europe`).
+2. Skok na místo: `Ctrl+F` (Find) a zkusit zadat název místa; pokud Find města nenajde, přiblížit Top Camera (`C`) kolečkem k místu a najet kurzorem. Souřadnice se čtou ze stavového řádku vlevo dole `[x, y, z] sec±XXXX±YYYY`: `x` je první číslo, `z` třetí (prostřední je výška). Hodnoty ve stavovém řádku jsou v rámci sektoru? — ověřit: v našem sektoru `sec-0043+0011` musí x vycházet kolem −170000; pokud ukazuje jen offset v sektoru, přičíst `sx*4000`, `sz*4000`.
+3. Měřit konkrétní fyzický objekt: maják Cabo da Roca, Praça do Comércio, přístav Sines, Ribeira v Portu, ranvej letiště Faro, přístav Vigo. Ne štítek města.
+4. Zapsat `x, z` na 1 m přesně (dvakrát, ověřit), poslat ke kalibraci.

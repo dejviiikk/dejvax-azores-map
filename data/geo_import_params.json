@@ -1,0 +1,9 @@
+{
+ "note": "Parameters of the verified preview_geo_import run (2026-12-13). Inputs live in ETS2_WORK/geo (outside repo).",
+ "osm": {"file": "sao_miguel_main_pd.json", "derived_from": "sao_miguel_roads.json (Overpass, bbox 37.68,-25.88,37.93,-25.12, highway trunk..service, out geom)", "filter": "trunk+primary touching bbox 37.72..37.80, -25.75..-25.55 (296 ways; tool limit is 500 supported roads)", "sha256": "5c82c6f390da0e175d328cac91a7bf3442d5562172027f986e2166d56b5ee4bb", "license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors"},
+ "dem": {"file": "sao_miguel_dem.asc", "built_by": "tools/dem_crop.mjs 37.65 37.95 -25.9 -25.1 (Copernicus GLO-30 N37_00_W026_00 + N37_00_W025_00)", "cells": "2880x1080 (3110400), 0 nodata, elevation 0..1094.1 m", "sha256": "075be02d095c9ab8904c9a6a55f795acd90cb3f720d1b63b5a26ff1e2393dbd1", "attribution": "Contains modified Copernicus data. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."},
+ "calibration": {"anchors": [{"lat": 37.7412, "lon": -25.6756, "x": -167803.2, "z": 50081.79, "note": "Ponta Delgada centre projected from the (unverified) Cabo da Roca anchor at 1:19; MCP needs an anchor <250 km from the data"}], "scale": 0.0526316, "verticalScale": 0.0526316, "rotationDegrees": 0},
+ "options": {"sampleSpacing": 40, "maxGrade": 12},
+ "result": {"roadCount": 259, "steepWays": 32, "unmappedCategories": ["motorway", "arterial"], "planId_not_persistent": "784f56b5-8f16-4e68-9fc3-8cf74ff36e4c"},
+ "findings": ["verticalScale must equal the horizontal scale (1/19), otherwise all 243 ways were 'steep' (grades 19x too high)", "OSM extract limited to 500 roads per call: whole island (9081 ways) is rejected", "roadTypes (motorway/arterial/local/service -> ETS2 road type id) still unmapped, so asset is null; needed before import_geo_roads"]
+}
