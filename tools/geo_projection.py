@@ -56,7 +56,34 @@ def ratio_at(lat, lon, regions=None):
         inv = max(inv, (1 - w) / RATIO_OUTSIDE + w / r['ratio'])
     return 1.0 / inv
 
-def region_problems(regions=None):
+def city_game_box(region, anchor=ANCHOR):
+    """Game-unit box (x0, z0, x1, z1) of a city at its own ratio, centred on its 1:19 projected centre."""
+    la0, la1, lo0, lo1 = region['bbox_latlon']
+    cx, cz = project((la0 + la1) / 2, (lo0 + lo1) / 2, RATIO_OUTSIDE, anchor)
+    e = city_extent_sectors(region); hw, hh = e['size'][0] / 2, e['size'][1] / 2
+    return (cx - hw, cz - hh, cx + hw, cz + hh)
+
+def city_growth(region):
+    """Units per side the city grows at its ratio vs 1:19; the surrounding 1:19 terrain must shift outward by this much."""
+    la0, la1, lo0, lo1 = region['bbox_latlon']
+    w19 = (lo1 - lo0) * M_PER_DEG * math.cos(math.radians((la0 + la1) / 2)) / RATIO_OUTSIDE
+    h19 = (la1 - la0) * M_PER_DEG / RATIO_OUTSIDE
+    e = city_extent_sectors(region)
+    return {'x': round((e['size'][0] - w19) / 2), 'z': round((e['size'][1] - h19) / 2)}
+
+def city_sectors(region, anchor=ANCHOR):
+    """Sectors (sx, sz) touched by the city's game box plus its transition band at the city ratio."""
+    x0, z0, x1, z1 = city_game_box(region, anchor)
+    pad = region.get('transition_m', 0) / region['ratio']
+    return {(sx, sz) for sx in range(math.floor((x0 - pad) / SECTOR), math.floor((x1 + pad) / SECTOR) + 1)
+            for sz in range(math.floor((z0 - pad) / SECTOR), math.floor((z1 + pad) / SECTOR) + 1)}
+
+def load_occupied_sectors():
+    import csv
+    f = R / 'data' / 'occupied_sectors.csv'
+    return {(int(r['x']), int(r['y'])) for r in csv.DictReader(f.open(encoding='utf-8'))} if f.exists() else set()
+
+def region_problems(regions=None, occupied=None, anchor=ANCHOR):
     """Static checks: city inside a rural frame, ratios sane, city bands do not overlap, extent in sectors."""
     regions = regions or REGIONS
     probs, cities = [], [r for r in regions if r['kind'] == 'city']
@@ -71,6 +98,14 @@ def region_problems(regions=None):
         for b in cities[i + 1:]:
             ba, bb = a['bbox_latlon'], b['bbox_latlon']
             if not (ba[1] < bb[0] or bb[1] < ba[0] or ba[3] < bb[2] or bb[3] < ba[2]): probs.append(f"{a['name']} overlaps {b['name']}")
+    if occupied is not None:
+        for c in cities:
+            hit = sorted(city_sectors(c, anchor) & occupied)
+            if hit: probs.append(f"{c['name']}: game box overlaps occupied sectors {hit[:5]}")
+    for i, a in enumerate(cities):
+        for b in cities[i + 1:]:
+            shared = sorted(city_sectors(a, anchor) & city_sectors(b, anchor))
+            if shared: probs.append(f"{a['name']} and {b['name']} share sectors {shared[:5]}")
     return probs
 
 def city_extent_sectors(region):

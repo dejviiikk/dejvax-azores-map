@@ -15,19 +15,31 @@ $q = Get-Content .\sao_miguel.overpassql -Raw
 Invoke-RestMethod -Uri 'https://overpass-api.de/api/interpreter' -Method Post -Body @{data=$q} -OutFile "$env:USERPROFILE\Documents\Codex\2026-12-12\muz\work\ets2\geo\sao_miguel_roads.json"
 ```
 Zdroj/licence/atribuce pro `preview_geo_import`: `sourceUrl` https://overpass-api.de/api/interpreter, licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), atribuce „© OpenStreetMap contributors“.
-Pozn.: `preview_geo_import` čte OSM XML nebo Overpass JSON; zda zvládne `out geom` (bez `node` elementů), je třeba ověřit na malém bboxu. Při selhání použít `out body; >; out skel qt;`.
+Ověřeno ve zdroji MCP (`geo-data.mjs`): čte OSM XML i Overpass JSON a u cest použije `geometry` z `out geom`, jinak uzly přes `nodes`. Max 500 000 elementů. Cesty s `bridge`, `tunnel` a `area=yes` se přeskočí, kategorie podle `highway`. Záložní varianta: `out body; >; out skel qt;`.
 
 ## DEM Copernicus GLO-30 (AWS Open Data, bez přihlášení)
-São Miguel (lon −25.88…−25.12, lat 37.68…37.93) leží ve dvou dlaždicích 1°×1°: `N37_00_W026_00` a `N37_00_W025_00`.
+Ověřeno (HEAD požadavek, nic nestaženo, 2026-12-13): `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_W026_00_DEM/Copernicus_DSM_COG_10_N37_00_W026_00_DEM.tif` → HTTP 200, 3 862 065 B; `…_W025_00_DEM` → HTTP 200, 92 562 B (jen malý východní pruh ostrova). Dlaždice je 1°×1° (≈3600×3600 buněk, tedy > 4 mil. buněk), proto se musí ořezat.
+Omezení nástroje (`geo-data.mjs`): jeden soubor, GeoTIFF jen EPSG:4326 north-up, 1 pásmo, max 4 000 000 buněk; alternativně Esri ASCII (`.asc`, max 4 mil. buněk). Odtud skript `tools/dem_crop.mjs` (bez GDAL, který na stroji není): spojí dlaždice a ořízne do `.asc`. **Skript je zatím nevyzkoušený na reálných datech.**
 ```powershell
 $g="$env:USERPROFILE\Documents\Codex\2026-12-12\muz\work\ets2\geo"
 foreach($t in 'W026','W025'){ $n="Copernicus_DSM_COG_10_N37_00_${t}_00_DEM"; Invoke-WebRequest "https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif" -OutFile "$g\$n.tif" }
+$env:ETS2_MCP_DIR="$env:USERPROFILE\Documents\Codex\2026-12-12\muz\outputs\ets2-mcp"
+node tools/dem_crop.mjs "$g\sao_miguel_dem.asc" 37.65 37.95 -25.9 -25.1 "$g\Copernicus_DSM_COG_10_N37_00_W026_00_DEM.tif" "$g\Copernicus_DSM_COG_10_N37_00_W025_00_DEM.tif"
 ```
-Každá dlaždice má řádově desítky MB. Nástroj bere jeden DEM soubor (`dem.file`), proto dlaždice sloučit (např. `gdal_merge.py`/`gdalwarp` do `sao_miguel_dem.tif`) a ověřit, že čte WGS84 GeoTIFF; jinak převést na `.asc`.
-Licence/atribuce pro `dem`: „Contains modified Copernicus data. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.“, licenceUrl https://spacedata.copernicus.eu/documents/20126/0/CSCDA_ESA_Mission-specific+Annex.pdf (ověřit aktuální odkaz). URL AWS a názvy dlaždic jsou z paměti, před použitím ověřit.
+Výsledek 2880×1080 ≈ 3,1 mil. buněk. Pokud spojení nebo čtení COG selže, alternativa je `gdalwarp -te -25.9 37.65 -25.1 37.95 -of GTiff` (vyžaduje instalaci GDAL).
+Parametr `dem` pro `preview_geo_import`: `{file:"sao_miguel_dem.asc", attribution:"Contains modified Copernicus data. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.", license:"Copernicus DEM licence (free, attribution)", licenseUrl:"https://spacedata.copernicus.eu/documents/20126/0/CSCDA_ESA_Mission-specific+Annex.pdf", sourceUrl:"https://registry.opendata.aws/copernicus-dem/"}` (URL licence ověřit před použitím).
 
-## Referenční body pro `calibrate_geo_projection`
-Měřit v editoru (Find / najetí kurzorem, souřadnice ve stavovém řádku) u ProMods Iberie, kde je mapa blízko měřítka 1:19; `scale` = 1/19 ≈ 0.05263, `rotationDegrees` 0:
-- Lisabon (centrum), Porto (centrum), Faro, Vigo/A Coruña — nejzápadnější body a co nejdál od sebe; každý s přesným `lat, lon` skutečného místa a herním `x, z`.
-- Nejlepší jsou 3–4 body; reziduum nad ~500 jednotek znamená, že mapa v daném místě není čistá projekce a kotvu brát jen z nejbližších bodů (Lisabon/Sines/Cabo da Roca).
-- Pozor: poloha Azor (sektor −43) je designové rozhodnutí; kalibrace určí jen lokální transformaci, ne to, kde ostrovy v mapě leží.
+## Referenční body pro `calibrate_geo_projection` (`scale` 1/19 = 0.0526316, `rotationDegrees` 0)
+Do každého `anchors[]` patří skutečné `lat, lon` a změřené herní `x, z`. V editoru: najet kurzorem na místo (souřadnice ve stavovém řádku vlevo dole `[x, y, z]`; `x` a třetí číslo `z`, výška je prostřední) nebo v preview režimu přes `goto`. Měřit stejné místo, kterému odpovídají reálné souřadnice (křižovatka, přístav, letiště), ne střed štítku města.
+| Bod | lat | lon | Poznámka |
+|---|---|---|---|
+| Cabo da Roca (maják) | 38.7804 | -9.4989 | nejzápadnější bod Evropy, výchozí kotva |
+| Lisabon, Praça do Comércio | 38.7076 | -9.1366 | |
+| Sines (přístav) | 37.9515 | -8.8760 | blízko západnímu pobřeží |
+| Porto, Ribeira | 41.1406 | -8.6118 | |
+| Faro (letiště) | 37.0144 | -7.9659 | |
+| Vigo (přístav) | 42.2406 | -8.7267 | |
+Souřadnice jsou z paměti (přesnost ~100 m) a mají se ověřit na mapě. Doporučeno 4 a více bodů; reziduum nad ~500 jednotek znamená, že mapa není čistá projekce → kotvu brát z nejbližších bodů (Cabo da Roca, Sines, Lisabon). Poloha Azor (sektor −43) je designové rozhodnutí, kalibrace určuje jen lokální transformaci.
+
+## Kontrola měst (kód)
+`tools/geo_projection.py`: `city_game_box` (box města v jednotkách při 1:10 se středem z projekce 1:19), `city_growth` (růst na stranu: Ponta Delgada ≈208×132, Angra ≈123×79, Horta ≈103×105 jednotek; o tolik se musí odsunout okolní terén 1:19, pásmo 600 m je při 1:10 jen ~60 jednotek), `city_sectors` a `region_problems(occupied=…)` (překryv s obsazenými sektory ProMods a mezi městy). S výchozí kotvou je Ponta Delgada v sektorech (−43,12), (−42,12): bez kolize.

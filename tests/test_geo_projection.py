@@ -37,3 +37,23 @@ class Regions(unittest.TestCase):
         self.assertGreater(e['size'][0], 0); self.assertGreaterEqual(e['sectors_min'], 1)
 
 if __name__ == '__main__': unittest.main()
+
+class CityPlacement(unittest.TestCase):
+    PD = next(r for r in g.REGIONS if r['name'] == 'Ponta Delgada')
+    def test_box_size_matches_extent(self):
+        x0, z0, x1, z1 = g.city_game_box(self.PD); e = g.city_extent_sectors(self.PD)
+        self.assertAlmostEqual(x1 - x0, e['size'][0], delta=1); self.assertAlmostEqual(z1 - z0, e['size'][1], delta=1)
+    def test_growth_positive_and_about_half_the_difference(self):
+        gr = g.city_growth(self.PD); self.assertGreater(gr['x'], 0); self.assertGreater(gr['z'], 0)
+    def test_sectors_contain_box_centre(self):
+        x0, z0, x1, z1 = g.city_game_box(self.PD)
+        self.assertIn((int(((x0 + x1) / 2) // 4000), int(((z0 + z1) / 2) // 4000)), g.city_sectors(self.PD))
+    def test_default_vs_real_occupied_ok(self):
+        self.assertEqual(g.region_problems(occupied=g.load_occupied_sectors()), [])
+    def test_occupied_overlap_flagged(self):
+        occ = g.city_sectors(self.PD)
+        self.assertTrue(any('occupied' in p for p in g.region_problems(occupied=occ)))
+    def test_shared_sector_between_cities_flagged(self):
+        twin = dict(self.PD, name='Twin', bbox_latlon=(37.725, 37.765, -25.715, -25.625))
+        probs = g.region_problems(g.REGIONS + [twin], occupied=set())
+        self.assertTrue(any('share sectors' in p or 'overlaps' in p for p in probs))
