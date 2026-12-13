@@ -54,5 +54,19 @@
   "roadTypes (motorway/arterial/local/service -> ETS2 road type id) still unmapped, so asset is null; needed before import_geo_roads"
  ],
  "roadTypes_note": "Tokens are road_look ids from def/world/road_look.sii (base def.scs): look1 Highway 2 lanes 2m offset (12.5 m per side), look0 Road 1 lane double (4.5), look7 Road no center lane, look10 Road no lanes small. Verified in preview_geo_import (unmappedCategories empty, 259 roads). Not yet written to a draft. Open: look0 renders OK in the 0.0.1a test; look1/look7/look10 not yet validated in game; width is fixed in metres, not scaled by 1:19.",
- "tuning_2026-12-13": "sampleSpacing 40->80 and verticalTolerance 1->2: steepWays 32->20 of 259 (sampled 2870->2147). Remaining steep: short 12-21% spots, mostly arterial/local near Ponta Delgada."
+ "tuning_2026-12-13": "sampleSpacing 40->80 and verticalTolerance 1->2: steepWays 32->20 of 259 (sampled 2870->2147). Remaining steep: short 12-21% spots, mostly arterial/local near Ponta Delgada.",
+ "circular_preview_2026-12-13": {
+  "file": "sao_miguel_circular.json (61 ways named 2ª Circular from sao_miguel_main_pd.json, UTF-8, sha256 25f5f8cf7fbed3246b168745d82554dda7756abd0b71a828c1aaff57737b772d)",
+  "planId_not_persistent": "68f4e37e-3e94-4155-bd8c-50e141b7e92d",
+  "roadCount": 57,
+  "excluded": 4,
+  "degenerate": 0,
+  "sampled": 288,
+  "importedNodes": 114,
+  "steepWays": 1,
+  "steep_detail": "way 99725655, one segment -12.5 % (about 1.3 game units long)",
+  "extent_game_units": 267,
+  "gaps": "4 excluded bridge/tunnel ways leave gaps in the route",
+  "recommendation": "maxGrade 13 in the preview (no allowSteep needed), otherwise allowSteep true for this single 12.5 % segment; bridges/tunnels must be added by hand or accepted as gaps"
+ }
 }
