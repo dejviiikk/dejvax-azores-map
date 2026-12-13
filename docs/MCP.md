@@ -1,5 +1,5 @@
-# ETS2 MCP – integrace (0.0.1b)
-Ověřeno 2026-12-12 proti aktuálnímu MCP serveru `ets2` (`ets2_status`: hra i extractor nalezeny). Cesty MCP: hra `D:/SteamLibrary/.../Euro Truck Simulator 2`, domov v Dokumentech, pracovní složka MCP mimo repozitář.
+# ETS2 MCP – integrace (0.0.2, MCP 1.2.0)
+Server `ets2` je verze **1.2.0** (`outputs/ets2-mcp/package.json`). Nové nástroje použitelné v projektu: `calibrate_geo_projection`, `geo_to_ets2`, `preview_geo_import`/`import_geo_roads` (OSM+DEM), `prepare_editor_script` (edit_build/edit_save), `editor_startup_timing`, `select_map_items`, `edit_map_items`, `map_draft_history`, `stage_map_in_editor`. Původně ověřeno 2026-12-12 proti serveru `ets2` (`ets2_status`: hra i extractor nalezeny). Cesty MCP: hra `D:/SteamLibrary/.../Euro Truck Simulator 2`, domov v Dokumentech, pracovní složka MCP mimo repozitář.
 
 ## Použité nástroje a jejich role v projektu
 | Nástroj | Použití |
@@ -18,6 +18,9 @@ Ověřeno 2026-12-12 proti aktuálnímu MCP serveru `ets2` (`ets2_status`: hra i
 4. `python -I tools/sector_tool.py register <draftId> "<štítek>" <sektor>` + `checksums`
 5. `python -I tools/validate.py` (R1–R7) a `python -I tools/build.py`
 6. po testu v editoru porovnat logy: `python -I tools/compare_logs.py before.log after.log`
+
+## Geografická projekce
+`tools/geo_projection.py --write` generuje `data/geo_projection.json` (kotva + měřítka); po změření měst v editoru kotvu přepočítat přes `calibrate_geo_projection`. Podrobnosti: `docs/SCALE_COMPARISON.md`.
 
 ## Omezení
 MCP se z Pythonu volat nedá; proto je evidence draftů v `data/sector_registry.json` ručně zapsaná příkazem `register`. Serena MCP se v této relaci nepřipojila (`CONNECTION_CLOSED`), nepoužita.

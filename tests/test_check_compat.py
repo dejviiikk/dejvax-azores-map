@@ -50,6 +50,12 @@ class T(unittest.TestCase):
         self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores.sii': sii})['R5'], 'FAIL')
     def test_sii_unbalanced_fails(self):
         self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores.sii': b'SiiNunit\n{\ncity : dejvax_azores_a\n{\n}\n'})['R5'], 'FAIL')
+    def test_sii_duplicate_unit_fails(self):
+        u = b'city : city.dejvax_azores_a\n{\n}\n'
+        self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores.sii': b'SiiNunit\n{\n' + u + u + b'}\n'})['R5'], 'FAIL')
+    def test_sii_duplicate_across_files_fails(self):
+        f = b'SiiNunit\n{\ncity : city.dejvax_azores_a\n{\n}\n}\n'
+        self.assertEqual(run({'manifest.sii': MAN, 'def/dejvax_azores_1.sii': f, 'def/dejvax_azores_2.sii': f})['R5'], 'FAIL')
     def test_missing_icon_fails(self):
         self.assertEqual(run({'manifest.sii': MAN + b'\nicon: "mod_icon.jpg"'})['R1'], 'FAIL')
 

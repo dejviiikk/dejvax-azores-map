@@ -63,6 +63,21 @@ def check_sii(name, raw):
         if PREFIX not in inc: probs.append(f'{name}: foreign @include {inc}')
     return probs
 
+def duplicate_units(sii, read):
+    """Unit identifiers (type + name) declared more than once, within or across def/*.sii files."""
+    seen, probs = {}, []
+    for n in sorted(sii):
+        raw = read(n)
+        if raw[:4] == b'BSII': continue
+        try: t = strip_sii_comments(raw.decode('utf-8-sig'))
+        except UnicodeDecodeError: continue
+        for typ, uname in UNIT.findall(t):
+            if typ == 'SiiNunit': continue
+            key = (typ, uname)
+            if key in seen: probs.append(f'{n}: duplicate unit {typ} : {uname} (first in {seen[key]})')
+            else: seen[key] = n
+    return probs
+
 def sector_problems(stem, files, read):
     """files: ext -> path. Returns (completeness_problems, structure_problems)."""
     comp, struct = [], []
@@ -113,6 +128,7 @@ def check(names, read, occupied, hashfs=None):
     # R5
     sii = [n for n in names if n.startswith('def/') and n.endswith('.sii')]
     probs = [p for n in sii for p in check_sii(n, read(n))]
+    probs += duplicate_units(sii, read)
     add('R5', 'FAIL' if probs else 'PASS',
         '; '.join(probs[:6]) if probs else (f'{len(sii)} SII file(s) parsed, own prefix only' if sii else 'no def/ SII files (nothing to check)'))
     # R6 / R7

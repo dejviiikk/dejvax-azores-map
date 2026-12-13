@@ -4,9 +4,10 @@
 - Editor hlásí `inconsistent linkage` u ProMods silnice 0x47E4C11095800001 (už před 0.0.1c) a 12 validačních chyb v cizích sektorech.
 - 0.0.1c: Recompute map, kolize a reálná jízda nebyly provedeny; černý viewport nevyřešen.
 - Chybí SCS Map Editor / první sektor; 0.0.1 nelze dokončit bez ručního kroku v editoru.
-- Inventář base/DLC je sondováním CityHash v rozsahu −70…70; sektory mimo rozsah nejsou pokryty.
+- Inventář base/DLC (CityHash −70…70): nalezené sektory leží v x −24…19, y −31…21, tedy ≥39 sektorů od okraje sondy; rozsah ověřen jako dostatečný. Pro měřítko 1:10 leží Azory až kolem x≈−71 (mimo sondu, ale daleko za obsazenou oblastí; ProMods x ≥ −37).
 - R7 je jen strukturální kontrola (hlavičky, velikosti), ne plná validace formátu; ověření stále dělá editor.
-- Poloha São Miguel je odhad; měřítko a osa y neověřeny.
+- Poloha São Miguel je odhad (kotva Cabo da Roca ze sektoru x=-24, `data/geo_projection.json`, `verified:false`); měřítko schválí uživatel, osa y a velikost sektoru 4000 neověřeny v editoru.
+- 0.0.2: NEPROVEDENO (vyžaduje interaktivní editor/hru): vyřešení černého viewportu, Recompute map, jízda po okruhu, kolize a napojení silnic, test uložení a opětovného načtení.
 - Uživatelský profil `dejvax2` má 244 modů a historické pády/navigační cache (`ETS2_AUDIT_REPORT.md`); pro testy nepoužívat.
 - Není ověřeno, zda `europe.mbd` omezuje načítané sektory.
 - Černý viewport v screenshotu editoru: vykreslení mapy nepotvrzeno.

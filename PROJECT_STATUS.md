@@ -1,5 +1,7 @@
 # Project status – 0.0.1 Foundation (pre-release, 2026-12-12)
 
+0.0.2 (částečně): MCP 1.2.0, `data/geo_projection.json`, `docs/SCALE_COMPARISON.md`, kontrola duplicit SII (R5). Interaktivní body (viewport, Recompute, jízda, kolize, save/reload) NEPROVEDENY.
+
 0.0.1b: MCP integrace a validace hotovy (viz CHANGELOG, `docs/MCP.md`); herní načtení a kalibrace polohy nadále neověřeny.
 
 Podmínka dokončení (vlastní sektor načtený v ETS2 spolu se 4 ProMods mapami) **NENÍ splněna**. Release ani tag nevznikly.

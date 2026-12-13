@@ -1,4 +1,7 @@
 # Changelog
+## 0.0.2-dev (částečně)
+- MCP integrace přepsána na ets2-mcp 1.2.0 (`docs/MCP.md`). `tools/geo_projection.py` + `data/geo_projection.json`: projekce a srovnání měřítek 1:10/1:15/1:19, hranice 9 ostrovů (přibližné). R5 nově hlásí duplicitní SII jednotky (2 testy). Rozsah HashFS inventáře ověřen. Zastaralá dokumentace opravena.
+- NEPROVEDENO: černý viewport, Recompute map, jízda, kolize, uložení/načtení, kalibrace podle měst, schválení měřítka (rozhoduje uživatel).
 ## 0.0.1 – Foundation Release (pre-release, technický prototyp)
 - Sloučeno 0.0.1a–c: toolchain (checker R1–R7, HashFS inventář, build, součty, zálohy, porovnání logů), `tools/verify_promods.py` (ověření čtyř ProMods map z logu), `tools/validate.py` (testy + checker + součty + deterministický build), `docs/INSTALL.md`.
 - Jediný sektor `sec-0043+0011`: T-křižovatka, okruh, terén, 4 domy, 9 stromů. SHA-256 balíčku `1098900487e7d2908f2d333a0a60eb0286c16c704ed3cc521ac6c794c9934f37`.
