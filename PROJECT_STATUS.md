@@ -6,7 +6,7 @@ Recompute map se dělá JEDNOU na konci, až bude hotové vše ostatní.
 
 | Bod | Stav |
 |---|---|
-| MCP 1.2.0, geo nástroje | hotovo |
+| MCP 1.2.1 (rychlý Recompute), geo nástroje | hotovo (verze zapsána; fast recompute zatím neověřen) |
 | Projekce, měřítko 1:19 mimo města / 1:10 ve městech (`data/geo_projection.json`, `regions`) | hotovo, kotva `verified:false` (kalibrace odložena) |
 | Porovnání měřítek (`docs/SCALE_COMPARISON.md`) | hotovo, schváleno uživatelem |
 | Kontrola duplicit SII (R5), R7 hlavičky/obálka `.desc` | hotovo |
