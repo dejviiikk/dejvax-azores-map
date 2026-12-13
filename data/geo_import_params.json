@@ -68,5 +68,17 @@
   "extent_game_units": 267,
   "gaps": "4 excluded bridge/tunnel ways leave gaps in the route",
   "recommendation": "maxGrade 13 in the preview (no allowSteep needed), otherwise allowSteep true for this single 12.5 % segment; bridges/tunnels must be added by hand or accepted as gaps"
+ },
+ "circular_import_2026-12-13": {
+  "preview_planId": "08367a13-8093-4691-9c33-4cf479da464f",
+  "maxGrade": 13,
+  "steepWays": 0,
+  "roadCount": 57,
+  "draftId": "be7b3771-8d46-4da2-8ffb-53ef6172aa04",
+  "parentDraftId": "351f3bda-e5bb-4d92-98f4-89e32a840404",
+  "new_sector": "sec-0042+0012",
+  "addedItems": 57,
+  "export_checkOnly": "5 files (aux/base/data/desc/snd), no overlaps in src/mod/map/europe",
+  "known_issue": "draft .desc has the generic 0..1024000 bounding box (MCP issue #1) - must be corrected to the sector bbox before packaging (R7), and the sector needs Recompute+Save like sec-0043+0011"
  }
 }
