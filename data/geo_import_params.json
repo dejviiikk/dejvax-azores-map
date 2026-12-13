@@ -30,25 +30,29 @@
   "rotationDegrees": 0
  },
  "options": {
-  "sampleSpacing": 40,
+  "sampleSpacing": 80,
   "maxGrade": 12,
   "roadTypes": {
    "motorway": "look1",
    "arterial": "look0",
    "local": "look7",
    "service": "look10"
-  }
+  },
+  "verticalTolerance": 2,
+  "allowIncomplete": false,
+  "allowSteep": false
  },
  "result": {
   "roadCount": 259,
-  "steepWays": 32,
+  "steepWays": 20,
   "unmappedCategories": [],
-  "planId_not_persistent": "784f56b5-8f16-4e68-9fc3-8cf74ff36e4c"
+  "planId_not_persistent": "f0d7e167-a3e8-4c6c-8696-eb74541fdde1"
  },
  "findings": [
   "verticalScale must equal the horizontal scale (1/19), otherwise all 243 ways were 'steep' (grades 19x too high)",
   "OSM extract limited to 500 roads per call: whole island (9081 ways) is rejected",
   "roadTypes (motorway/arterial/local/service -> ETS2 road type id) still unmapped, so asset is null; needed before import_geo_roads"
  ],
- "roadTypes_note": "Tokens are road_look ids from def/world/road_look.sii (base def.scs): look1 Highway 2 lanes 2m offset (12.5 m per side), look0 Road 1 lane double (4.5), look7 Road no center lane, look10 Road no lanes small. Verified in preview_geo_import (unmappedCategories empty, 259 roads). Not yet written to a draft. Open: look0 renders OK in the 0.0.1a test; look1/look7/look10 not yet validated in game; width is fixed in metres, not scaled by 1:19."
+ "roadTypes_note": "Tokens are road_look ids from def/world/road_look.sii (base def.scs): look1 Highway 2 lanes 2m offset (12.5 m per side), look0 Road 1 lane double (4.5), look7 Road no center lane, look10 Road no lanes small. Verified in preview_geo_import (unmappedCategories empty, 259 roads). Not yet written to a draft. Open: look0 renders OK in the 0.0.1a test; look1/look7/look10 not yet validated in game; width is fixed in metres, not scaled by 1:19.",
+ "tuning_2026-12-13": "sampleSpacing 40->80 and verticalTolerance 1->2: steepWays 32->20 of 259 (sampled 2870->2147). Remaining steep: short 12-21% spots, mostly arterial/local near Ponta Delgada."
 }
