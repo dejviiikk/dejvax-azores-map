@@ -1,6 +1,22 @@
 # Project status – 0.0.1 Foundation (pre-release, 2026-12-12)
 
-0.0.2 (částečně): MCP 1.2.0, `data/geo_projection.json`, `docs/SCALE_COMPARISON.md`, kontrola duplicit SII (R5). Interaktivní body (viewport, Recompute, jízda, kolize, save/reload) NEPROVEDENY.
+## 0.0.2 DEV – checklist (stav 2026-12-13)
+
+Recompute map se dělá JEDNOU na konci, až bude hotové vše ostatní.
+
+| Bod | Stav |
+|---|---|
+| MCP 1.2.0, geo nástroje | hotovo |
+| Projekce, měřítko 1:19 mimo města / 1:10 ve městech (`data/geo_projection.json`, `regions`) | hotovo, kotva `verified:false` (kalibrace odložena) |
+| Porovnání měřítek (`docs/SCALE_COMPARISON.md`) | hotovo, schváleno uživatelem |
+| Kontrola duplicit SII (R5), R7 hlavičky/obálka `.desc` | hotovo |
+| Inventář sektorů (ProMods + base/DLC) | hotovo, bez kolize |
+| OSM + DEM vstupy, `data/geo_import_params.json` | hotovo |
+| Silnice 2ª Circular → draft be7b3771, sektor `sec-0042+0012` exportován do `src/mod/map`, `.desc` opraveno | hotovo (57 silnic, 4 mosty/tunely vynechány) |
+| validate.py PASS, testy 53 OK, build | hotovo |
+| Recompute map + Save pro `sec-0042+0012` (a případné další dávky) | ČEKÁ, až na konci |
+| Jízda po trase, kolize, napojení, save/reload ve hře | ČEKÁ po Recompute |
+| Kalibrace kotvy na reálné body | odloženo |
 
 0.0.1b: MCP integrace a validace hotovy (viz CHANGELOG, `docs/MCP.md`); herní načtení a kalibrace polohy nadále neověřeny.
 

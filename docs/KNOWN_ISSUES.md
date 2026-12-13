@@ -2,12 +2,12 @@
 - 0.0.1c: prefab uzly 1 a 2 přijímají jen silnice začínající v uzlu, uzel 0 jen končící; okruh proto vede uzel 2 → smyčka → uzel 0, uzel 1 má slepou odbočku.
 - 0.0.1c: terén používá `terrain_mat.2`; délka jedné položky max. ~400 m (delší editor označí jako neplatnou).
 - Editor hlásí `inconsistent linkage` u ProMods silnice 0x47E4C11095800001 (už před 0.0.1c) a 12 validačních chyb v cizích sektorech.
-- 0.0.1c: Recompute map, kolize a reálná jízda nebyly provedeny; černý viewport nevyřešen.
+- 0.0.1c: Recompute a jízda pro sec-0043+0011 hotovo a ověřeno ve hře; kolize a save/reload stále neověřeny. Černý viewport je vyřešen.
 - Chybí SCS Map Editor / první sektor; 0.0.1 nelze dokončit bez ručního kroku v editoru.
 - Inventář base/DLC (CityHash −70…70): nalezené sektory leží v x −24…19, y −31…21, tedy ≥39 sektorů od okraje sondy; rozsah ověřen jako dostatečný. Pro měřítko 1:10 leží Azory až kolem x≈−71 (mimo sondu, ale daleko za obsazenou oblastí; ProMods x ≥ −37).
 - R7 je jen strukturální kontrola (hlavičky, velikosti), ne plná validace formátu; ověření stále dělá editor.
 - Poloha São Miguel je odhad (kotva Cabo da Roca ze sektoru x=-24, `data/geo_projection.json`, `verified:false`); měřítko schválí uživatel, osa y a velikost sektoru 4000 neověřeny v editoru.
-- 0.0.2: NEPROVEDENO (vyžaduje interaktivní editor/hru): vyřešení černého viewportu, Recompute map, jízda po okruhu, kolize a napojení silnic, test uložení a opětovného načtení.
+- 0.0.2: NEPROVEDENO (vyžaduje editor/hru; Recompute až na konci, jednou pro všechny sektory): Recompute map (sec-0042+0012 je zatím jen z MCP, ve hře se nenačte), jízda po okruhu, kolize a napojení silnic, test uložení a opětovného načtení.
 - Uživatelský profil `dejvax2` má 244 modů a historické pády/navigační cache (`ETS2_AUDIT_REPORT.md`); pro testy nepoužívat.
 - Není ověřeno, zda `europe.mbd` omezuje načítané sektory.
 - Černý viewport (VYŘEŠENO 2026-12-13): editor vykresluje správně; po startu stojí kamera u počátku souřadnic (sec-0001+0000), kde není mapa, a po zoomu se objeví ortofoto a silnice. Editor se po zavření okna validace dočasně přestane odpovídat (~1–2 min) a při prvním běhu zmizelo okno; po restartu a potvrzení dialogu `inconsistent linkage` (ProMods uid 0x47E4C11095800001) funguje.
