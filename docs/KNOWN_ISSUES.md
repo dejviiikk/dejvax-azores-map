@@ -10,8 +10,9 @@
 - 0.0.2: NEPROVEDENO (vyžaduje interaktivní editor/hru): vyřešení černého viewportu, Recompute map, jízda po okruhu, kolize a napojení silnic, test uložení a opětovného načtení.
 - Uživatelský profil `dejvax2` má 244 modů a historické pády/navigační cache (`ETS2_AUDIT_REPORT.md`); pro testy nepoužívat.
 - Není ověřeno, zda `europe.mbd` omezuje načítané sektory.
-- Černý viewport v screenshotu editoru: vykreslení mapy nepotvrzeno.
+- Černý viewport (VYŘEŠENO 2026-12-13): editor vykresluje správně; po startu stojí kamera u počátku souřadnic (sec-0001+0000), kde není mapa, a po zoomu se objeví ortofoto a silnice. Editor se po zavření okna validace dočasně přestane odpovídat (~1–2 min) a při prvním běhu zmizelo okno; po restartu a potvrzení dialogu `inconsistent linkage` (ProMods uid 0x47E4C11095800001) funguje.
 - Steam Cloud vytvořil `steam_profiles` v izolovaném domovu.
 - Chyby obsahu ProMods v logu (215) jsou předexistující.
 - ETS2 MCP (`mcp__ets2__*`) pracuje s původním domovem v Dokumentech (`launch_editor`, `stage_map_in_editor`); pro izolaci jsem draft kopíroval ručně do `-homedir` prostředí.
 - Sektor je izolovaný od ProMods silnic (není napojen); terén chybí; platné modely jen `shr_0j001`, `4j002`.
+- 2026-12-13: Map > Recompute map nad celou Evropou + ProMods trvá desítky minut až hodiny (fáze: prefaby ~50 min, pak „Rebuilding all items“); před dokončením nic neuloženo. Varování „Excessive sector boundary“ se týká i cizích sektorů.
