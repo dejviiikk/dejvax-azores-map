@@ -44,6 +44,22 @@
     "sec-0043+0011.desc": "348a650feaa3f1720e17eaa01b18cac5d3c429b90f7f7d7dd7d51bd57ca8e639",
     "sec-0043+0011.snd": "14e2ad30ca400c3ce5bfc115d1cc93d0b82db2cc999b86b1e370125700e91ca7"
    }
+  },
+  {
+   "draftId": "727e5d4d-802e-492f-a64e-98cedb3f910d",
+   "label": "0.0.2 DEV 2a Circular jeden koridor MCP 1.2.3, fast recompute",
+   "sectors": [
+    "sec-0042+0012"
+   ],
+   "exportedUtc": "2026-12-14T17:47:35+00:00",
+   "sha256": {
+    "sec-0042+0012.aux": "14e2ad30ca400c3ce5bfc115d1cc93d0b82db2cc999b86b1e370125700e91ca7",
+    "sec-0042+0012.base": "c1881bc1905eb9c519abe3f7cf34232ba6d58825b7d09101b76b701402799bdf",
+    "sec-0042+0012.data": "218241d39dbad00b22085d8162f2d33bcda29a984249cb0cf1e005991b455af2",
+    "sec-0042+0012.desc": "1f9b5794e01b0acf0eeaec57c9a0580c65f65db3958f8e649b475fdda7f59a4d",
+    "sec-0042+0012.layer": "c067665c6ff84c829d0790059ac5d564d0bed0e3dbae3d4bad9623c2b5191dc6",
+    "sec-0042+0012.snd": "14e2ad30ca400c3ce5bfc115d1cc93d0b82db2cc999b86b1e370125700e91ca7"
+   }
   }
  ]
 }

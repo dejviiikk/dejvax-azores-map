@@ -15,7 +15,9 @@ Recompute map se dělá JEDNOU na konci, až bude hotové vše ostatní.
 | Silnice 2ª Circular → draft be7b3771, sektor `sec-0042+0012` exportován do `src/mod/map`, `.desc` opraveno | hotovo (57 silnic, 4 mosty/tunely vynechány) |
 | validate.py PASS, testy 53 OK, build | hotovo |
 | Recompute map + Save pro `sec-0042+0012` (a případné další dávky) | ČEKÁ, až na konci |
-| Jízda po trase, kolize, napojení, save/reload ve hře | ČEKÁ po Recompute |
+| MCP 1.2.3, silnice jako jeden koridor, terén 0x42b846b7 smazán, Fast Recompute sec-0042+0012 (343 ms), sektor v repu, validate PASS | hotovo 2026-12-14 |
+| Herní preview: mapa se načte, spawn kamionu na silnici, vozovka OK, bez chyb look/material | ověřeno 2026-12-14 |
+| Jízda: ~12 s při 65 km/h, kamion se převrátil mimo silnici (silnice ~270 m) | částečně; zatáčky jednotlivě, kolize, napojení, save/reload NEOVĚŘENY |
 | Kalibrace kotvy na reálné body | odloženo |
 
 0.0.1b: MCP integrace a validace hotovy (viz CHANGELOG, `docs/MCP.md`); herní načtení a kalibrace polohy nadále neověřeny.

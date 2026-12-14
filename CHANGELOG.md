@@ -1,5 +1,6 @@
 # Changelog
 ## 0.0.2-dev (částečně)
+- 2026-12-14: MCP 1.2.3. Silnice 2ª Circular přeimportovány jako JEDEN koridor (`corridorOnly` [8,6,5,2], 14 silnic `look1`, sdílené tečny; dřívějších 57 silnic byly překrývající se protisměrné pásy). Terén 0x42b846b7 (chybí `profile0`) smazán. Start kamionu nastaven (`set_player_start`, draft 727e5d4d). Fast Recompute sec-0042+0012: recompute 343 ms, save 225 ms, export OK; sektor v repu nahrazen, validate PASS (53 testů, součty přepočteny). Ve hře (preview): mapa se načte, v logu žádné `Unknown look`/`transition material`, kamion se spawnuje na nové silnici, vozovka se vykresluje správně. Jízda ~12 s (65 km/h) skončila převrácením kamionu mimo silnici (silnice je jen ~270 m); zatáčky po jedné, kolize, napojení a save/reload NEOVĚŘENY.
 - MCP integrace přepsána na ets2-mcp 1.2.0 (`docs/MCP.md`). `tools/geo_projection.py` + `data/geo_projection.json`: projekce a srovnání měřítek 1:10/1:15/1:19, hranice 9 ostrovů (přibližné). R5 nově hlásí duplicitní SII jednotky (2 testy). Rozsah HashFS inventáře ověřen. Zastaralá dokumentace opravena.
 - NEPROVEDENO: černý viewport, Recompute map, jízda, kolize, uložení/načtení, kalibrace podle měst, schválení měřítka (rozhoduje uživatel).
 ## 0.0.1 – Foundation Release (pre-release, technický prototyp)
