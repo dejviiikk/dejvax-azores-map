@@ -96,8 +96,10 @@ def sector_problems(stem, files, read):
     if comp: return comp, struct
     data = {e: read(files[e]) for e in SEC_EXT}
     if len(data['desc']) != DESC_SIZE: struct.append(f'{stem}.desc is {len(data["desc"])} B, expected {DESC_SIZE}')
-    for e in ('aux', 'base', 'data', 'snd'):
-        if len(data[e]) < 28: struct.append(f'{stem}.{e} too short ({len(data[e])} B)')
+    # Editor (Recompute + Save) writes an item-less .data as a 24 B header, like an empty .layer;
+    # aux/base/snd keep a 28 B minimum (verified on recomputed terrain-only sectors, 0.0.3).
+    for e, minimum in (('aux', 28), ('base', 28), ('data', 24), ('snd', 28)):
+        if len(data[e]) < minimum: struct.append(f'{stem}.{e} too short ({len(data[e])} B)')
     bp = desc_bounds_problem(stem, data['desc'])
     if bp: struct.append(bp)
     if 'layer' in files: data['layer'] = read(files['layer'])  # optional; written by the editor after Recompute

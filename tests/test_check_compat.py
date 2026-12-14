@@ -72,3 +72,20 @@ class T(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_r7_accepts_editor_empty_data_24b():
+    """Recomputed terrain-only sectors have a 24 B header-only .data (0.0.3)."""
+    import struct as st
+    from check_compat import sector_problems
+    head = b'\x00' * 8
+    desc = st.pack('<i4i', 0, -43 * 4000 * 256, 12 * 4000 * 256, -42 * 4000 * 256, 13 * 4000 * 256)
+    desc += b'\x00' * (40 - len(desc))
+    files = {e: e for e in ('aux', 'base', 'data', 'desc', 'snd')}
+    blobs = {'aux': head + b'\x00' * 20, 'base': head + b'\x00' * 20, 'data': head + b'\x00' * 16,
+             'snd': head + b'\x00' * 20, 'desc': desc}
+    comp, problems = sector_problems('sec-0043+0012', files, lambda f: blobs[f])
+    assert not comp
+    assert not [p for p in problems if 'too short' in p]
+    blobs['data'] = head + b'\x00' * 8
+    assert any('data too short' in p for p in sector_problems('sec-0043+0012', files, lambda f: blobs[f])[1])
