@@ -17,7 +17,8 @@ Recompute map se dělá JEDNOU na konci, až bude hotové vše ostatní.
 | Recompute map + Save pro `sec-0042+0012` (a případné další dávky) | ČEKÁ, až na konci |
 | MCP 1.2.3, silnice jako jeden koridor, terén 0x42b846b7 smazán, Fast Recompute sec-0042+0012 (343 ms), sektor v repu, validate PASS | hotovo 2026-12-14 |
 | Herní preview: mapa se načte, spawn kamionu na silnici, vozovka OK, bez chyb look/material | ověřeno 2026-12-14 |
-| Jízda: ~12 s při 65 km/h, kamion se převrátil mimo silnici (silnice ~270 m) | částečně; zatáčky jednotlivě, kolize, napojení, save/reload NEOVĚŘENY |
+| Jízda po silnici (uživatel řídil, preview 2026-12-14): zatáčky (S-křivka) projety plynule, povrch, značení a AI provoz v pořádku | ověřeno |
+| 0.0.2 DEV Foundation Completion | UZAVŘENO 2026-12-14. Mimo rozsah (přesun do dalších verzí): kolize, napojení na ProMods, save/reload, kalibrace kotvy, mosty/tunely |
 | Kalibrace kotvy na reálné body | odloženo |
 
 0.0.1b: MCP integrace a validace hotovy (viz CHANGELOG, `docs/MCP.md`); herní načtení a kalibrace polohy nadále neověřeny.
